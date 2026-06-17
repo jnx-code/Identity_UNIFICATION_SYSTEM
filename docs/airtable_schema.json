@@ -1,0 +1,127 @@
+{
+  "base_name": "Identity Unification",
+  "tables": [
+    {
+      "name": "Authors",
+      "description": "Unified author profiles mapped from multiple identity channels",
+      "fields": [
+        {
+          "name": "author_id",
+          "type": "singleLineText",
+          "description": "Unique internal author identifier (e.g. A001)"
+        },
+        {
+          "name": "full_name",
+          "type": "singleLineText",
+          "description": "Full display name of the author"
+        },
+        {
+          "name": "email",
+          "type": "email",
+          "description": "Primary email address"
+        },
+        {
+          "name": "phone",
+          "type": "phoneNumber",
+          "description": "Phone number with country code"
+        },
+        {
+          "name": "instagram",
+          "type": "singleLineText",
+          "description": "Instagram handle without @ prefix"
+        },
+        {
+          "name": "source",
+          "type": "singleSelect",
+          "options": ["email", "whatsapp", "dashboard", "instagram"],
+          "description": "Channel where identity was first captured"
+        },
+        {
+          "name": "confidence_score",
+          "type": "number",
+          "precision": 2,
+          "description": "Latest matching confidence score (0-100)"
+        },
+        {
+          "name": "verified",
+          "type": "checkbox",
+          "description": "Whether identity has been manually verified"
+        },
+        {
+          "name": "created_at",
+          "type": "dateTime",
+          "description": "Record creation timestamp (UTC)"
+        },
+        {
+          "name": "updated_at",
+          "type": "dateTime",
+          "description": "Last update timestamp (UTC)"
+        }
+      ],
+      "sample_records": [
+        {
+          "author_id": "A001",
+          "full_name": "Sara Johnson",
+          "email": "sara.johnson@gmail.com",
+          "phone": "+919876543210",
+          "instagram": "sarapoetry23",
+          "source": "email",
+          "confidence_score": 100,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "name": "Manual Review",
+      "description": "Queue for identities requiring human review (confidence 60-85%)",
+      "fields": [
+        {
+          "name": "name",
+          "type": "singleLineText",
+          "description": "Incoming display name"
+        },
+        {
+          "name": "email",
+          "type": "email"
+        },
+        {
+          "name": "phone",
+          "type": "phoneNumber"
+        },
+        {
+          "name": "instagram",
+          "type": "singleLineText"
+        },
+        {
+          "name": "source",
+          "type": "singleSelect",
+          "options": ["email", "whatsapp", "dashboard", "instagram"]
+        },
+        {
+          "name": "confidence_score",
+          "type": "number",
+          "precision": 2
+        },
+        {
+          "name": "suggested_author_id",
+          "type": "singleLineText",
+          "description": "Best matching author ID suggestion"
+        },
+        {
+          "name": "method_json",
+          "type": "multilineText",
+          "description": "JSON breakdown of matching signals"
+        },
+        {
+          "name": "status",
+          "type": "singleSelect",
+          "options": ["pending", "approved", "rejected"]
+        },
+        {
+          "name": "created_at",
+          "type": "dateTime"
+        }
+      ]
+    }
+  ]
+}
